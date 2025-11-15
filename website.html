@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Top Up Mobile Legends</title>
+<style>
+body{font-family:'Inter',Arial,sans-serif;background:#0e0e0e;color:#fff;padding:28px;line-height:1.6;}
+.container{max-width:560px;margin:auto;background:#181818;padding:28px;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,0.55);border:1px solid #222;backdrop-filter:blur(6px);} 
+h2,h3{font-weight:600;margin-bottom:14px;letter-spacing:.5px;}
+label{font-weight:600;margin-bottom:6px;display:block;font-size:14px;}
+.input-field{box-sizing:border-box;width:100%;margin-bottom:18px;padding:15px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:15px;transition:.25s;} 
+.input-field:focus{border-color:#ffb300;outline:none;box-shadow:0 0 12px rgba(255,179,0,0.35);} 
+.diamond-item{background:#222;padding:16px;border-radius:12px;margin-bottom:12px;cursor:pointer;transition:.18s;font-size:15px;border:1px solid #333;display:flex;justify-content:space-between;align-items:center;} 
+.diamond-item:hover{transform:scale(1.02);border-color:#ffb300;} 
+.diamond-item.selected{border:2px solid #ffb300;background:#2a2200;box-shadow:0 0 14px rgba(255,179,0,0.4);} 
+.tab{padding:10px 16px;background:#222;border-radius:10px;cursor:pointer;border:1px solid #333;transition:.2s;font-size:14px;font-weight:600;} 
+.tab:hover{transform:scale(1.04);border-color:#ffb300;} 
+.tab.active{border:2px solid #ffb300;background:#2c2400;box-shadow:0 0 10px rgba(255,179,0,0.35);} 
+button{width:100%;background:linear-gradient(135deg,#ff9800,#ffb300);color:white;padding:15px;border:none;border-radius:14px;margin-top:22px;font-size:17px;font-weight:600;cursor:pointer;transition:.25s;box-shadow:0 6px 16px rgba(0,0,0,0.4);} 
+button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,179,0,0.45);} 
+select{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#222;color:white;font-size:15px;margin-top:5px;appearance:none;cursor:pointer;transition:.25s;} 
+select:focus{border-color:#ffb300;box-shadow:0 0 14px rgba(255,179,0,0.55);} 
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;} 
+.pay-card{background:#222;padding:16px;border-radius:14px;border:1px solid #333;text-align:center;cursor:pointer;font-size:15px;transition:.25s;box-shadow:0 4px 14px rgba(0,0,0,0.35);} 
+.pay-card:hover{transform:scale(1.05);border-color:#ffb300;} 
+.pay-card.active{border:2px solid #ffb300;background:#2d2400;box-shadow:0 0 16px rgba(255,179,0,0.45);} 
+.pay-category{background:#222;padding:16px;border-radius:14px;border:1px solid #333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;transition:.25s;box-shadow:0 4px 14px rgba(0,0,0,0.35);} 
+.pay-category:hover{border-color:#ffb300;} 
+.payment-options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;} 
+.payment-btn{padding:12px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;cursor:pointer;transition:.18s;font-weight:600;} 
+.payment-btn:hover{transform:scale(1.04);border-color:#ffb300;} 
+@media (max-width: 480px) {
+  body { padding: 16px; }
+  .container { padding: 20px; }
+  .tab { flex: 1; text-align:center; font-size:13px; padding:10px 0; }
+  .pay-methods { grid-template-columns: 1fr 1fr; gap:10px; }
+  .diamond-item{font-size:14px;padding:13px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Top Up Mobile Legends</h2>
+<label>Username (ID Server)</label>
+<small style="color:#bbb;font-size:12px;display:block;margin-bottom:8px;">Masukkan ID game Anda, contoh: 12345678(1234)</small>
+<input id="uid" type="text" placeholder="Masukkan ID Server Anda" class="input-field">
+<label>No Whatsapp</label>
+<input id="wa" type="text" placeholder="Masukkan nomor Whatsapp" class="input-field">
+<label>Email</label>
+<input id="email" type="email" placeholder="Masukkan email Anda" class="input-field">
+<h3>Pilih Kategori</h3>
+<div style="display:flex;gap:8px;margin-bottom:15px;">
+<div class="tab" data-tab="diamonds">💎 Diamond</div>
+<div class="tab" data-tab="special">🔥 Special Items</div>
+<div class="tab" data-tab="weekly">✨ Weekly Pass</div>
+<div class="tab" data-tab="first">♨️ Topup Pertama</div>
+</div>
+<h3 id="listTitle" style="display:none;">List Item</h3>
+<div class="diamond-list" data-tab-content="diamonds" style="display:none;">
+<div class="diamond-item" data-price="20000">86 Diamonds - Rp 20.000</div>
+<div class="diamond-item" data-price="40000">172 Diamonds - Rp 40.000</div>
+<div class="diamond-item" data-price="60000">257 Diamonds - Rp 60.000</div>
+<div class="diamond-item" data-price="80000">344 Diamonds - Rp 80.000</div>
+<div class="diamond-item" data-price="110000">514 Diamonds - Rp 110.000</div>
+</div>
+<div class="special-list" data-tab-content="special" style="display:none;">
+<div class="diamond-item" data-price="79900">Starlight Plus Card – Rp 79.900</div>
+<div class="diamond-item" data-price="126342">Twilight Pass – Rp 126.342</div>
+</div>
+<div class="weekly-list" data-tab-content="weekly" style="display:none;">
+<div class="diamond-item" data-price="22244">Weekly Diamond Pass – Rp 22.244</div>
+<div class="diamond-item" data-price="55998">2x Weekly Diamond Pass – Rp 55.998</div>
+<div class="diamond-item" data-price="83997">3x Weekly Diamond Pass – Rp 83.997</div>
+<div class="diamond-item" data-price="111996">4x Weekly Diamond Pass – Rp 111.996</div>
+<div class="diamond-item" data-price="139995">5x Weekly Diamond Pass – Rp 139.995</div>
+</div>
+<div class="first-list" data-tab-content="first" style="display:none;">
+<div class="diamond-item" data-price="10850">100 (50+50) Diamonds – Rp 10.850</div>
+<div class="diamond-item" data-price="32050">300 (150+150) Diamonds – Rp 32.050</div>
+<div class="diamond-item" data-price="52800">500 (250+250) Diamonds – Rp 52.800</div>
+<div class="diamond-item" data-price="111400">1000 (500+500) Diamonds – Rp 111.400</div>
+</div>
+<h3 style="margin-top:20px;">Metode Pembayaran</h3>
+<div class="pay-category" id="payCategory">
+  <span>Pilih Pembayaran</span>
+  <span class="arrow">&#9656;</span>
+</div>
+<div id="payOptions" style="display:none;" class="pay-methods">
+  <div class="pay-card" data-pay="Jago" style="display:flex;justify-content:center;align-items:center;"><img src="https://seeklogo.com/images/J/jago-bank-logo-6F13AD4A0C-seeklogo.com.png" style="width:45px;border-radius:8px;"></div>
+  <div class="pay-card" data-pay="Seabank" style="display:flex;justify-content:center;align-items:center;"><img src="https://seeklogo.com/images/S/seabank-logo-A67E5D7271-seeklogo.com.png" style="width:45px;border-radius:8px;"></div>
+  <div class="pay-card" data-pay="QRIS" style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;">
+    <img src="https://seeklogo.com/images/G/gopay-logo-588D0D698E-seeklogo.com.png" style="width:38px;border-radius:6px;">
+    <img src="https://seeklogo.com/images/D/dana-logo-33C5CE00D0-seeklogo.com.png" style="width:38px;border-radius:6px;">
+    <img src="https://seeklogo.com/images/O/ovo-logo-6F4C20D3D0-seeklogo.com.png" style="width:38px;border-radius:6px;">
+    <img src="https://seeklogo.com/images/S/shopee-logo-7735378CC0-seeklogo.com.png" style="width:38px;border-radius:6px;">
+    <img src="https://seeklogo.com/images/L/linkaja-logo-8C4361CB6E-seeklogo.com.png" style="width:38px;border-radius:6px;">
+  </div>
+</div>
+  <button id="orderBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg mt-2" style="width:100%;background:#ff7b00;border-radius:12px;padding:14px;font-size:16px;margin-top:15px;">Pesan Sekarang</button>
+<div style="background:#1a1a1a;margin-top:25px;padding:20px;border-radius:12px;box-shadow:0 0 15px rgba(0,0,0,0.35);">
+<h3>Top Up Diamond Mobile Legends harga paling murah. Cara topup :</h3>
+<ol style="color:#bbb;font-size:14px;line-height:1.6;margin-top:10px;">
+<li>Masukkan Data Akun</li>
+<li>Masukkan No WhatsApp &amp; Email</li>
+<li>Pilih Nominal</li>
+<li>Pilih Pembayaran</li>
+<li>Klik Pesan Sekarang Maka Otomatis Masuk Ke Whatsapp Admin</li>
+<li>Apabila Sudah Bisa Langsung Hubungi Admin ke WhatsApp agar langsung diproses</li>
+</ol>
+</div>
+</div>
+<script>
+const tabs = document.querySelectorAll('.tab');
+const lists = document.querySelectorAll('[data-tab-content]');
+const title = document.getElementById('listTitle');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = document.querySelector(`[data-tab-content="${tab.dataset.tab}"]`);
+    if (!target) return;
+    const isOpen = target.style.display === 'block';
+    lists.forEach(l => l.style.display = 'none');
+    tabs.forEach(t => t.classList.remove('active'));
+    if (!isOpen) {
+      target.style.display = 'block';
+      tab.classList.add('active');
+      title.style.display = 'block';
+    } else {
+      const anyOpen = [...lists].some(l => l.style.display === 'block');
+      title.style.display = anyOpen ? 'block' : 'none';
+    }
+  });
+});
+let selectedDiamond = null;
+const diamondItems = document.querySelectorAll('.diamond-item');
+diamondItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const already = item.classList.contains('selected');
+    diamondItems.forEach(i => i.classList.remove('selected'));
+    if (already) {
+      selectedDiamond = null;
+      return;
+    }
+    item.classList.add('selected');
+    selectedDiamond = { name: item.innerText.trim(), price: item.dataset.price };
+  });
+});
+function togglePay() {
+  const payOptions = document.getElementById('payOptions');
+  const arrow = document.querySelector('.pay-category .arrow');
+  if (!payOptions) return;
+  const isHidden = payOptions.style.display === 'none' || payOptions.style.display === '';
+  payOptions.style.display = isHidden ? 'grid' : 'none';
+  if (arrow) arrow.style.transform = isHidden ? 'rotate(90deg)' : 'rotate(0deg)';
+}
+const payCategory = document.getElementById('payCategory');
+if (payCategory) payCategory.addEventListener('click', togglePay);
+const payCards = document.querySelectorAll('.pay-card');
+let selectedPay = null;
+if (payCards && payCards.length) {
+  payCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const already = card.classList.contains('active');
+      payCards.forEach(c => c.classList.remove('active'));
+      if (already) {
+        selectedPay = null;
+        return;
+      }
+      card.classList.add('active');
+      selectedPay = card.dataset.pay;
+    });
+  });
+}
+const orderBtn = document.getElementById('orderBtn');
+if (orderBtn) {
+  orderBtn.addEventListener('click', () => {
+    const uid = document.getElementById('uid').value.trim();
+    const wa = document.getElementById('wa').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!uid) { alert('Mohon masukkan ID Server (username) terlebih dahulu.'); return; }
+    if (!wa) { alert('Mohon masukkan nomor WhatsApp terlebih dahulu.'); return; }
+    if (!email) { alert('Mohon masukkan email terlebih dahulu.'); return; }
+    if (!selectedDiamond) { alert('Pilih item (diamond/produk) terlebih dahulu.'); return; }
+    if (!selectedPay) { alert('Pilih metode pembayaran terlebih dahulu.'); return; }
+
+    const adminNumber = '6287720254002'; // GANTI dengan nomor admin
+    const msg = `Halo admin, saya ingin melakukan pemesanan:%0A%0A` +
+      `Username: ${uid}%0A` +
+      `No WA: ${wa}%0A` +
+      `Email: ${email}%0A` +
+      `Item: ${selectedDiamond.name}%0A` +
+      `Harga: Rp ${Number(selectedDiamond.price).toLocaleString()}%0A` +
+      `Metode Pembayaran: ${selectedPay}`;
+
+    window.location.href = `https://wa.me/${adminNumber}?text=${msg}`;
+});
+}
+document.addEventListener('click', (e) => {
+  const payOptions = document.getElementById('payOptions');
+  const payCat = document.getElementById('payCategory');
+  if (!payOptions || !payCat) return;
+  if (!payCat.contains(e.target) && !payOptions.contains(e.target)) {
+    payOptions.style.display = 'none';
+    const arrow = document.querySelector('.pay-category .arrow');
+    if (arrow) arrow.style.transform = 'rotate(0deg)';
+  }
+});
+</script>
+</body>
+</html>
